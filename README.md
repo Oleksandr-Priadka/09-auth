@@ -1,51 +1,56 @@
-📝 NoteHub (Next.js & Zustand)
+# NoteHub
 
-NoteHub — це сучасний, високопродуктивний веб-додаток для створення, організації, пошуку та зручного перегляду нотаток. Проєкт побудований на базі Next.js 15 (App Router) із суворою типізацією TypeScript та гібридною архітектурою рендерингу (SSR / Client Components).
+Notes app with user accounts. Sign up, write notes, sort them by tag and find them by keyword.
 
-🚀 Основний функціонал
+**[Live demo](https://09-auth-five-iota.vercel.app)**
 
-📋 Перегляд та фільтрація нотаток:
+## Features
 
-Фільтрація нотаток за категоріями (Todo, Work, Personal, Meeting, Shopping тощо) через динамічні роути (/notes/filter/[...slug]).
+- Sign up, sign in and sign out with cookie sessions
+- Private pages: guests are redirected to the sign-in page
+- Create and delete notes, open a note in a modal window or on its own page
+- Filter by tag, search by keyword, pagination
+- The note form keeps your draft while you move between pages
+- Profile page with an editable username
 
-Пошук у реальному часі з дебаунсингом (Debounced Search).
+## Tech stack
 
-Зручна пагінація сторінок за допомогою react-paginate.
+- **Framework:** Next.js 16 (App Router, parallel and intercepting routes)
+- **Language:** TypeScript
+- **Server data:** TanStack Query, Axios
+- **Client state:** Zustand
+- **Styles:** CSS Modules
 
-🔍 Перехоплення маршрутів та модальні вікна (Intercepting Routes):
+## How authentication works
 
-Перегляд деталей нотатки у модальному вікні без втрати контексту поточної сторінки завдяки паралельним та перехоплюваним роутам Next.js App Router (@modal/(.)notes/[id]).
+1. The browser sends requests to route handlers in `app/api`, and they forward them to the backend.
+2. The backend returns session tokens, which the route handlers save as cookies.
+3. `proxy.ts` checks the cookies before `/notes` and `/profile` open, and refreshes the session when the access token has expired.
 
-✏️ Створення та керування нотатками:
+## Run locally
 
-Форма створення нової нотатки з валідацією полів у реальному часі через Formik та Yup.
+1. Clone the repository and install the packages:
 
-Автозбереження чернетки (Zustand + Persist): Всі введені дані у форму створення автоматично зберігаються в localStorage за допомогою Zustand і відновлюються після оновлення сторінки.
+   ```bash
+   git clone https://github.com/Oleksandr-Priadka/09-auth.git
+   cd 09-auth
+   npm install
+   ```
 
-⚡ Оптимізоване завантаження даних (SSR + React Query):
+2. Create a `.env.local` file:
 
-Початкове передзавантаження даних на сервері (prefetchQuery & HydrationBoundary) для максимальної SEO-оптимізації та швидкого першого рендеру.
+   ```env
+   NEXT_PUBLIC_API_URL=http://localhost:3000
+   ```
 
-Кешування та асинхронні запити на клієнті за допомогою TanStack React Query v5.
+3. Start the app and open `http://localhost:3000`:
 
-🎨 Сучасний та чуйний UI:
+   ```bash
+   npm run dev
+   ```
 
-Стилізація на базі CSS Modules із чистими анімаціями та підлаштуванням під користувацькі екрани.
+The backend is a study API provided by GoIT.
 
-Сповіщення у реальному часі через react-hot-toast.
+## Author
 
-🛠️ Технологічний стек
-
-Фреймворк: Next.js 15 (App Router, Server Components, Parallel/Intercepting Routes)
-
-Мова: TypeScript
-
-Управління станом (State Management): Zustand (із плагіном persist для збереження чернеток)
-
-Робота з даними та HTTP: TanStack React Query v5, Axios
-
-Форми та валідація: Formik, Yup
-
-Стилізація: CSS Modules, clsx
-
-UI компоненти та утиліти: react-paginate, react-hot-toast, @uiw/react-md-editor
+Oleksandr Priadka: [GitHub](https://github.com/Oleksandr-Priadka) · [LinkedIn](https://www.linkedin.com/in/oleksandr-priadka/)

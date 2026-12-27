@@ -4,16 +4,19 @@ import Link from 'next/link';
 import { useAuthStore } from '@/lib/store/authStore';
 import { logout } from '@/lib/api/clientApi';
 import { useRouter } from 'next/navigation';
+import { useQueryClient } from '@tanstack/react-query';
 import css from './AuthNavigation.module.css';
 
 export default function AuthNavigation() {
   const { isAuthenticated, user, clearIsAuthenticated } = useAuthStore();
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const handleLogout = async () => {
     try {
       await logout();
       clearIsAuthenticated();
+      queryClient.clear();
       router.push('/sign-in');
     } catch (error) {
       console.error('Logout failed', error);
@@ -29,8 +32,8 @@ export default function AuthNavigation() {
           </Link>
         </li>
         <li className={css.navigationItem}>
-          <p className={css.userEmail}>{user?.email || 'User email'}</p>
-          <button onClick={handleLogout} className={css.logoutButton}>
+          <span className={css.userEmail}>{user?.email}</span>
+          <button type="button" onClick={handleLogout} className={css.logoutButton}>
             Logout
           </button>
         </li>
@@ -46,7 +49,7 @@ export default function AuthNavigation() {
         </Link>
       </li>
       <li className={css.navigationItem}>
-        <Link href="/sign-up" prefetch={false} className={css.navigationLink}>
+        <Link href="/sign-up" prefetch={false} className={css.signUpLink}>
           Sign up
         </Link>
       </li>

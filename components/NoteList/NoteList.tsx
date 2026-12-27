@@ -20,12 +20,15 @@ export default function NoteList({ notes }: NoteListProps) {
     },
   });
 
+  const isDeleting = (id: string) =>
+    deleteMutation.isPending && deleteMutation.variables === id;
+
   return (
     <ul className={css.list}>
       {notes.map((note) => (
         <li key={note.id} className={css.listItem}>
           <span className={css.tag}>{note.tag}</span>
-          <h3 className={css.title}>{note.title}</h3>
+          <h2 className={css.title}>{note.title}</h2>
           <p className={css.content}>{note.content}</p>
           <div className={css.footer}>
             <Link href={`/notes/${note.id}`} className={css.link}>
@@ -35,9 +38,9 @@ export default function NoteList({ notes }: NoteListProps) {
               type="button"
               className={css.button}
               onClick={() => deleteMutation.mutate(note.id)}
-              disabled={deleteMutation.isPending}
+              disabled={isDeleting(note.id)}
             >
-              {deleteMutation.isPending ? 'Deleting...' : 'Delete'}
+              {isDeleting(note.id) ? 'Deleting...' : 'Delete'}
             </button>
           </div>
         </li>

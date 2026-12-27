@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function NotesPage({ params }: Props) {
   const resolvedParams = await params;
   const slug = resolvedParams.slug?.[0] || 'all';
-  const tag = slug === 'all' ? undefined : slug;
+  const tag = slug === 'all' ? '' : slug;
 
   const queryClient = new QueryClient();
 
