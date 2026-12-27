@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { login } from '@/lib/api/clientApi';
 import { useAuthStore } from '@/lib/store/authStore';
+import { getAuthErrorMessage } from '@/lib/getAuthErrorMessage';
 import css from './SignInPage.module.css';
 
 export default function SignInPage() {
@@ -24,11 +26,13 @@ export default function SignInPage() {
       router.refresh();
       router.push('/profile');
     } catch (err: unknown) {
-      if (err instanceof Error) {
-        setError(err.message || 'Login failed');
-      } else {
-        setError('Login failed');
-      }
+      setError(
+        getAuthErrorMessage(
+          err,
+          { 400: 'Wrong email or password.', 401: 'Wrong email or password.' },
+          'Could not sign in. Please try again.'
+        )
+      );
     }
   };
 
@@ -53,7 +57,15 @@ export default function SignInPage() {
           </button>
         </div>
 
-        <p className={css.error}>{error}</p>
+        {error && (
+          <p className={css.error} role="alert">
+            {error}
+          </p>
+        )}
+
+        <p className={css.hint}>
+          No account yet? <Link href="/sign-up">Sign up</Link>
+        </p>
       </form>
     </main>
   );

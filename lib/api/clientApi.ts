@@ -41,9 +41,9 @@ export async function logout(): Promise<void> {
   await api.post('/auth/logout');
 }
 
-export async function checkSession(): Promise<User | null> {
-  const response = await api.get('/auth/session');
-  return response.data || null;
+export async function checkSession(): Promise<boolean> {
+  const response = await api.get<{ success: boolean }>('/auth/session');
+  return response.data.success;
 }
 
 export async function getMe(): Promise<User> {

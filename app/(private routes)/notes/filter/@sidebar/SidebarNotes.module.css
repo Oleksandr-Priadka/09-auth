@@ -2,22 +2,32 @@
   list-style-type: none;
   margin: 0;
   padding: 0;
-}
-
-.menuItem {
-  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .menuLink {
-  text-decoration: none;
-  color: white;
-  font-size: 16px;
   display: block;
-  padding: 8px 16px;
-  transition: background-color 0.3s ease;
+  padding: 9px 14px;
+  text-decoration: none;
+  color: var(--color-text);
+  border-radius: 8px;
 }
 
 .menuLink:hover {
-  background-color: #444;
-  color: #ddd;
+  background-color: var(--color-bg);
+}
+
+.active {
+  font-weight: 500;
+  color: var(--color-accent-hover);
+  background-color: var(--color-accent-soft);
+}
+
+@media (max-width: 768px) {
+  .menuList {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }

@@ -5,8 +5,10 @@ export default function Footer() {
     <footer className={css.footer}>
       <p>© 2026 NoteHub. All rights reserved.</p>
       <p>
-        Developer: Oleksandr Priadka | Contact us:{' '}
-        <a href="mailto:student@notehub.app">student@notehub.app</a>
+        Developer:{' '}
+        <a href="https://github.com/Oleksandr-Priadka" target="_blank" rel="noopener noreferrer">
+          Oleksandr Priadka
+        </a>
       </p>
     </footer>
   );

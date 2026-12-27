@@ -9,9 +9,10 @@ interface SearchBoxProps {
 
 export default function SearchBox({ value, onChange }: SearchBoxProps) {
   return (
-    <div className={css.searchBox}>
+    <div>
       <input
-        type="text"
+        type="search"
+        aria-label="Search notes"
         placeholder="Search notes..."
         value={value}
         onChange={onChange}

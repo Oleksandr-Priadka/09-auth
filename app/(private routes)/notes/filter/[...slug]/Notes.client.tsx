@@ -39,7 +39,7 @@ export default function NotesClient({ initialTag }: NotesClientProps) {
     <main className={css.app}>
       <div className={css.toolbar}>
         <SearchBox value={search} onChange={(e) => setSearch(e.target.value)} />
-        {data && (
+        {data && data.totalPages > 1 && (
           <Pagination
             currentPage={page}
             totalPages={data.totalPages}
@@ -53,7 +53,12 @@ export default function NotesClient({ initialTag }: NotesClientProps) {
 
       {isLoading && <p>Loading notes...</p>}
       {isError && <p>Failed to load notes.</p>}
-      {data && <NoteList notes={data.notes} />}
+      {data && data.notes.length > 0 && <NoteList notes={data.notes} />}
+      {data && data.notes.length === 0 && (
+        <p className={css.empty}>
+          {debouncedSearch ? 'No notes match your search.' : 'No notes here yet. Create your first one!'}
+        </p>
+      )}
     </main>
   );
 }
